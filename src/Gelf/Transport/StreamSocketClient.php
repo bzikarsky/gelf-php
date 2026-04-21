@@ -85,7 +85,7 @@ class StreamSocketClient
 
         // set non-blocking for UDP
         if (strcasecmp("udp", $this->scheme) == 0) {
-            stream_set_blocking($socket, true);
+            stream_set_blocking($socket, false);
         }
 
         return $socket;
