@@ -45,6 +45,7 @@ class Publisher implements PublisherInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function publish(MessageInterface $message): void
     {
         if (count($this->transports) == 0) {
@@ -69,7 +70,7 @@ class Publisher implements PublisherInterface
      */
     public function addTransport(TransportInterface $transport): void
     {
-        $this->transports[spl_object_hash($transport)] = $transport;
+        $this->transports[spl_object_id($transport)] = $transport;
     }
 
     /**

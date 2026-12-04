@@ -71,6 +71,7 @@ class UdpTransport extends AbstractTransport
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function send(Message $message): int
     {
         $rawMessage = $this->getMessageEncoder()->encode($message);
@@ -111,7 +112,7 @@ class UdpTransport extends AbstractTransport
         }
 
         // generate a random 8byte-message-id
-        $messageId = substr(md5(uniqid("", true), true), 0, 8);
+        $messageId = random_bytes(8);
 
         // send chunks with a correct chunk-header
         // @link http://graylog2.org/gelf#specs

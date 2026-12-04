@@ -32,6 +32,7 @@ class RetryTransportWrapper implements TransportInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function send(Message $message): int
     {
         $tries = 0;

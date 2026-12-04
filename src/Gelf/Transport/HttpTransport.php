@@ -96,7 +96,7 @@ class HttpTransport extends AbstractTransport
         $transport = new self($parsed['host'], $parsed['port'], $parsed['path'], $sslOptions);
 
         // add optional authentication
-        if ($parsed['user']) {
+        if ($parsed['user'] !== null && $parsed['user'] !== '') {
             $transport->setAuthentication($parsed['user'], $parsed['pass']);
         }
 
@@ -125,6 +125,7 @@ class HttpTransport extends AbstractTransport
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function send(MessageInterface $message): int
     {
         $messageEncoder = $this->getMessageEncoder();

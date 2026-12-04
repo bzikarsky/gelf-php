@@ -151,7 +151,13 @@ class StreamSocketClient
      */
     public function read(int $byteCount): string
     {
-        return fread($this->getSocket(), $byteCount);
+        $data = fread($this->getSocket(), $byteCount);
+
+        if ($data === false) {
+            throw new RuntimeException("Failed to read from socket");
+        }
+
+        return $data;
     }
 
     /**

@@ -25,6 +25,7 @@ class JsonEncoder implements NoNullByteEncoderInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function encode(MessageInterface $message): string
     {
         return $this->jsonEncode($message->toArray());
