@@ -7,7 +7,7 @@ on:
 jobs:
   PHPUnit:
     name: PHPUnit (PHP ${{ matrix.php }} ${{ matrix.dependencies }})
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         php:
@@ -33,7 +33,7 @@ jobs:
 
   Psalm:
     name: Psalm (PHP ${{ matrix.php }})
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         php:
