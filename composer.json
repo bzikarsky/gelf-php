@@ -16,6 +16,9 @@
         "php": ">=8.0",
         "psr/log": "^1|^2|^3"
     },
+    "suggest": {
+        "ext-zlib": "Required for CompressedJsonEncoder (the default encoder of UdpTransport)"
+    },
     "autoload": {
         "psr-4": {
             "Gelf\\": "src/Gelf"
