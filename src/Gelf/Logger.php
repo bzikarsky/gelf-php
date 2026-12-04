@@ -153,21 +153,20 @@ class Logger extends AbstractLogger implements LoggerInterface
         $message->setAdditional('line', $exception->getLine());
         $message->setAdditional('file', $exception->getFile());
 
-        $longText = "";
+        $parts = [];
+        $current = $exception;
 
         do {
-            $longText .= sprintf(
+            $parts[] = sprintf(
                 "%s: %s (%d)\n\n%s\n",
-                get_class($exception),
-                $exception->getMessage(),
-                $exception->getCode(),
-                $exception->getTraceAsString()
+                get_class($current),
+                $current->getMessage(),
+                $current->getCode(),
+                $current->getTraceAsString()
             );
+        } while ($current = $current->getPrevious());
 
-            $exception = $exception->getPrevious();
-        } while ($exception && $longText .= "\n--\n\n");
-
-        $message->setFullMessage($longText);
+        $message->setFullMessage(implode("\n--\n\n", $parts));
     }
 
     /**
