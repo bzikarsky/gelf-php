@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace Gelf\Encoder;
 
 use Gelf\MessageInterface;
+use RuntimeException;
 
 /**
  * The CompressedJsonEncoder allows the encoding of GELF messages as described
@@ -48,6 +49,12 @@ class CompressedJsonEncoder implements EncoderInterface
     {
         $json = $this->jsonEncoder->encode($message);
 
-        return gzcompress($json, $this->compressionLevel);
+        $data = gzcompress($json, $this->compressionLevel);
+
+        if ($data === false) {
+            throw new RuntimeException("Failed to compress data");
+        }
+
+        return $data;
     }
 }

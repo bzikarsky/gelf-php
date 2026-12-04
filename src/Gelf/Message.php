@@ -58,7 +58,13 @@ class Message implements MessageInterface
     public function __construct()
     {
         $this->timestamp = microtime(true);
-        $this->host = gethostname();
+        $hostname = gethostname();
+
+        if ($hostname === false) {
+            throw new RuntimeException('Unable to determine hostname');
+        }
+
+        $this->host = $hostname;
         $this->level = 1; //ALERT
         $this->version = "1.1";
     }
