@@ -245,10 +245,7 @@ class Message implements MessageInterface
 
         // return after filtering empty strings and null values
         return array_filter($message, function ($message) {
-            return is_bool($message)
-                || (is_string($message) && strlen($message))
-                || is_int($message)
-                || !empty($message);
+            return $message !== null && $message !== '';
         });
     }
 }

@@ -39,7 +39,11 @@ class Logger extends AbstractLogger implements LoggerInterface
         $this->publisher = $publisher ?? new Publisher(new UdpTransport());
     }
 
-    /** @inheritDoc */
+    /**
+     * @inheritDoc
+     * @param mixed $level
+     * @param mixed $message
+     */
     public function log($level, $message, array $context = []): void
     {
         $messageObj = $this->initMessage($level, $message, $context);
