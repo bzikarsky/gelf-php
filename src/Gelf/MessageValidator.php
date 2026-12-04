@@ -22,6 +22,7 @@ use RuntimeException;
  */
 class MessageValidator implements MessageValidatorInterface
 {
+    #[\Override]
     public function validate(MessageInterface $message, ?string &$reason = null): bool
     {
         switch ($message->getVersion()) {

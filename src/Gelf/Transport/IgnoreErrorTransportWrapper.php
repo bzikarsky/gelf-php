@@ -22,6 +22,7 @@ class IgnoreErrorTransportWrapper implements TransportInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function send(Message $message): int
     {
         try {

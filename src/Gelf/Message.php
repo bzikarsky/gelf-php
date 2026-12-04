@@ -114,6 +114,7 @@ class Message implements MessageInterface
         );
     }
 
+    #[\Override]
     public function getVersion(): string
     {
         return $this->version;
@@ -126,6 +127,7 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getHost(): string
     {
         return $this->host;
@@ -138,6 +140,7 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getShortMessage(): ?string
     {
         return $this->shortMessage;
@@ -150,6 +153,7 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getFullMessage(): ?string
     {
         return $this->fullMessage;
@@ -162,6 +166,7 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getTimestamp(): float
     {
         return $this->timestamp;
@@ -178,11 +183,13 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getLevel(): string
     {
         return self::logLevelToPsr($this->level);
     }
 
+    #[\Override]
     public function getSyslogLevel(): int
     {
         return self::logLevelToSyslog($this->level);
@@ -195,6 +202,7 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getAdditional(string $key): mixed
     {
         if (!isset($this->additionals[$key])) {
@@ -206,6 +214,7 @@ class Message implements MessageInterface
         return $this->additionals[$key];
     }
 
+    #[\Override]
     public function hasAdditional(string $key): bool
     {
         return isset($this->additionals[$key]);
@@ -222,11 +231,13 @@ class Message implements MessageInterface
         return $this;
     }
 
+    #[\Override]
     public function getAllAdditionals(): array
     {
         return $this->additionals;
     }
 
+    #[\Override]
     public function toArray(): array
     {
         $message = [

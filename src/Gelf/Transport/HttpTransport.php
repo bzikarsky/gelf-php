@@ -125,6 +125,7 @@ class HttpTransport extends AbstractTransport
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function send(MessageInterface $message): int
     {
         $messageEncoder = $this->getMessageEncoder();

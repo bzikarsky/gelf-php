@@ -43,6 +43,7 @@ class CompressedJsonEncoder implements EncoderInterface
      * @param  MessageInterface $message
      * @return string
      */
+    #[\Override]
     public function encode(MessageInterface $message): string
     {
         $json = $this->jsonEncoder->encode($message);

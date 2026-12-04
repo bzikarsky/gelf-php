@@ -71,6 +71,7 @@ class UdpTransport extends AbstractTransport
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function send(Message $message): int
     {
         $rawMessage = $this->getMessageEncoder()->encode($message);

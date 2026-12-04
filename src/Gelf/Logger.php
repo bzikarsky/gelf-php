@@ -44,6 +44,7 @@ class Logger extends AbstractLogger implements LoggerInterface
      * @param mixed $level
      * @param mixed $message
      */
+    #[\Override]
     public function log($level, $message, array $context = []): void
     {
         $messageObj = $this->initMessage($level, $message, $context);

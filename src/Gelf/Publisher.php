@@ -45,6 +45,7 @@ class Publisher implements PublisherInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function publish(MessageInterface $message): void
     {
         if (count($this->transports) == 0) {
