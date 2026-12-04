@@ -38,7 +38,7 @@ class TcpTransport extends AbstractTransport
 
     public function __construct(
         private string $host = self::DEFAULT_HOST,
-        private int $port = self::DEFAULT_PORT,
+        int $port = self::DEFAULT_PORT,
         private ?SslOptions $sslOptions = null
     ) {
         parent::__construct();
@@ -50,7 +50,7 @@ class TcpTransport extends AbstractTransport
         $this->socketClient = new StreamSocketClient(
             $this->getScheme(),
             $this->host,
-            $this->port,
+            $port,
             $this->getContext()
         );
     }
