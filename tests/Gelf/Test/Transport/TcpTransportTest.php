@@ -87,13 +87,19 @@ class TcpTransportTest extends TestCase
         $port,
         $sslOptions = null
     ): void {
-        $r = new ReflectionObject($transport);
+        self::assertEquals($host, $this->getPropertyValue($transport, 'host'));
+        self::assertEquals($port, $this->getPropertyValue($this->getPropertyValue($transport, 'socketClient'), 'port'));
+        self::assertEquals($sslOptions, $this->getPropertyValue($transport, 'sslOptions'));
+    }
 
-        foreach (['host' => $host, 'port' => $port, 'sslOptions' => $sslOptions] as $test => $value) {
-            $p = $r->getProperty($test);
-            $p->setAccessible(true);
-            self::assertEquals($value, $p->getValue($transport));
+    private function getPropertyValue(object $object, string $property): mixed
+    {
+        $reflectionObject = new ReflectionObject($object);
+        $reflectionProperty = $reflectionObject->getProperty($property);
+        if (PHP_VERSION_ID < 80100) {
+            $reflectionProperty->setAccessible(true);
         }
+        return $reflectionProperty->getValue($object);
     }
 
     public function testSslOptionsAreUsed(): void
