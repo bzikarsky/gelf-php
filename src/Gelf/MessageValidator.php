@@ -82,7 +82,7 @@ class MessageValidator implements MessageValidatorInterface
             return false;
         }
 
-        foreach ($message->getAllAdditionals() as $key => $value) {
+        foreach (array_keys($message->getAllAdditionals()) as $key) {
             if (!preg_match('#^[\w\.\-]*$#', $key)) {
                 $reason = sprintf(
                     "additional key '%s' contains invalid characters",
